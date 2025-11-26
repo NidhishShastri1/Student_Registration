@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Enrollments</title>
+
+<style>
+/* EMBEDDED PROFESSIONAL CSS */
+:root{
+  --bg:#f4f7fb;--card:#fff;--muted:#6b7280;
+  --accent:#0b6fa4;--border:#e2e8f0;--shadow:rgba(11,111,164,0.08);
+}
+*{box-sizing:border-box;font-family:"Segoe UI",Roboto,sans-serif;}
+body{margin:0;background:var(--bg);color:#1f2937;}
+.container{max-width:1000px;margin:32px auto;padding:0 20px;}
+.card{background:#fff;padding:20px;border-radius:10px;border:1px solid var(--border);box-shadow:0 6px 18px var(--shadow);}
+.table{width:100%;border-collapse:collapse;margin-top:12px;}
+.table th,.table td{padding:12px;border-bottom:1px solid #e5e7eb;}
+.table th{font-size:14px;color:#0f172a;}
+</style>
+</head>
+
+<body>
+<div class="container">
+  <div class="card">
+
+    <h2>All Enrollments</h2>
+
+    <table class="table">
+      <thead>
+      <tr>
+        <th>ID</th>
+        <th>User</th>
+        <th>Course</th>
+        <th>Status</th>
+      </tr>
+      </thead>
+
+      <tbody>
+      <tr th:each="e : ${enrollments}">
+        <td th:text="${e.id}"></td>
+        <td th:text="${e.user.email}"></td>
+        <td th:text="${e.course.title}"></td>
+        <td th:text="${e.paymentStatus}"></td>
+      </tr>
+      </tbody>
+    </table>
+
+  </div>
+</div>
+</body>
+</html>

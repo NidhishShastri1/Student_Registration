@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Course Form</title>
+
+<style>
+/* EMBEDDED CORPORATE UI CSS */
+:root{
+  --bg:#f4f7fb;--card:#fff;--muted:#6b7280;--accent:#0b6fa4;--accent-dark:#085f8a;
+  --border:#e2e8f0;--shadow:rgba(11,111,164,0.08);--radius:10px;
+  --font:"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box;font-family:var(--font);}
+body{margin:0;background:var(--bg);color:#1f2937;}
+.container{max-width:700px;margin:32px auto;padding:0 20px;}
+.card{background:#fff;padding:20px;border-radius:var(--radius);border:1px solid var(--border);box-shadow:0 6px 18px var(--shadow);}
+
+label{font-size:14px;color:var(--muted);}
+input,textarea{
+  padding:10px;border-radius:6px;border:1px solid var(--border);width:100%;
+  font-size:14px;margin-top:6px;margin-bottom:16px;
+}
+.btn{padding:10px 18px;border-radius:6px;text-decoration:none;font-weight:600;cursor:pointer;}
+.btn-primary{background:var(--accent);color:#fff;}
+.btn-outline{background:transparent;border:1px solid var(--accent);color:var(--accent);}
+</style>
+</head>
+
+<body>
+<div class="container">
+  <div class="card">
+
+    <h2 style="margin-top:0;">Course Form</h2>
+
+    <form th:object="${course}" th:action="@{/web/courses/save}" method="post">
+
+      <input type="hidden" th:field="*{id}"/>
+
+      <label>Title</label>
+      <input type="text" th:field="*{title}" placeholder="Course title" required>
+
+      <label>Description</label>
+      <textarea th:field="*{description}" rows="4" placeholder="Course description"></textarea>
+
+      <label>Price</label>
+      <input type="number" th:field="*{price}" required>
+
+      <button type="submit" class="btn btn-primary">Save</button>
+      <a th:href="@{/web/courses}" class="btn btn-outline">Cancel</a>
+
+    </form>
+  </div>
+</div>
+
+</body>
+</html>

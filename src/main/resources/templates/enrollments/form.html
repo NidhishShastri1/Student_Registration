@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Enroll</title>
+
+<style>
+/* EMBEDDED CSS */
+:root{--bg:#f4f7fb;--card:#fff;--muted:#6b7280;--accent:#0b6fa4;--border:#e2e8f0;}
+*{box-sizing:border-box;font-family:"Segoe UI",Roboto,sans-serif;}
+body{margin:0;background:var(--bg);}
+.container{max-width:700px;margin:32px auto;padding:0 20px;}
+.card{background:#fff;padding:20px;border-radius:10px;border:1px solid var(--border);box-shadow:0 6px 18px rgba(0,0,0,0.05);}
+label{color:var(--muted);}
+input,select{width:100%;padding:10px;margin-top:6px;border-radius:6px;border:1px solid var(--border);}
+.btn{padding:10px 18px;border-radius:6px;font-weight:600;cursor:pointer;}
+.btn-primary{background:var(--accent);color:white;}
+</style>
+</head>
+
+<body>
+<div class="container">
+<div class="card">
+
+<h2>Enroll</h2>
+
+<form th:action="@{/web/enrollments/create}" method="post">
+
+  <label>Select Course</label>
+  <select name="courseId" required>
+    <option th:each="c : ${courses}" th:value="${c.id}" th:text="${c.title}" 
+            th:selected="${selectedCourse != null and selectedCourse.id == c.id}"></option>
+  </select>
+
+  <br><br>
+
+  <label>Email</label>
+  <input type="email" name="email" th:value="${email}" required>
+
+  <br><br>
+
+  <label>Name (Optional)</label>
+  <input type="text" name="name">
+
+  <br><br>
+
+  <button class="btn btn-primary" type="submit">Proceed to Payment</button>
+</form>
+
+</div>
+</div>
+</body>
+</html>

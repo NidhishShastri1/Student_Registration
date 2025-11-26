@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Checkout</title>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<style>
+:root{
+  --bg:#f5f9fc;
+  --card:#ffffff;
+  --muted:#6b7280;
+  --accent:#0b6fa4;
+  --border:#e5e7eb;
+  --radius:10px;
+  --font:"Segoe UI",Roboto,sans-serif;
+  --shadow:0 6px 18px rgba(0,0,0,0.06);
+}
+*{box-sizing:border-box;font-family:var(--font);}
+body{margin:0;background:var(--bg);color:#1f2937;}
+.card{
+  background:var(--card);
+  max-width:600px;
+  margin:40px auto;
+  padding:24px;
+  border-radius:var(--radius);
+  border:1px solid var(--border);
+  box-shadow:var(--shadow);
+}
+h2{margin-top:0;}
+.btn{
+  padding:10px 16px;
+  border:none;
+  border-radius:6px;
+  font-weight:600;
+  cursor:pointer;
+  font-size:15px;
+}
+.btn-primary{
+  background:var(--accent);
+  color:white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <h2>Payment Checkout</h2>
+
+  <p><strong>Course:</strong> <span th:text="${course.title}"></span></p>
+  <p><strong>Amount:</strong> ₹<span th:text="${course.price}"></span></p>
+  <p><strong>Order ID:</strong> <span th:text="${order.get('id')}"></span></p>
+
+  <br>
+  <button id="payBtn" class="btn btn-primary">Pay Now</button>
+
+</div>
+
+<script th:inline="javascript">
+    var options = {
+        "key": "rzp_test_RcUHdNDG7mfYmH",
+
+        // FIXED — REMOVE QUOTES
+        "amount": [[${order.get('amount')}]],
+
+        "currency": "INR",
+        "name": "Course Payment",
+        "description": "Course Enrollment Fees",
+        
+        "order_id": [[${order.get('id')}]],
+
+        "handler": function (response) {
+
+            fetch("http://localhost:8080/web/payments/callback", {
+                method: "POST",
+                headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                body:
+                    "razorpay_payment_id=" + response.razorpay_payment_id +
+                    "&razorpay_order_id=" + response.razorpay_order_id
+            })
+            .then(() => {
+                window.location.href = "/web/payments/status?success=true";
+            });
+
+        },
+
+        "method": {
+            "card": true,
+            "netbanking": true,
+            "upi": true,
+            "wallet": true,
+            "paylater": true,
+            "emi": true
+        },
+
+        "theme": {"color": "#0b6fa4"}
+    };
+
+    var rzp1 = new Razorpay(options);
+
+    document.getElementById('payBtn').onclick = function(e){
+        rzp1.open();
+        e.preventDefault();
+    }
+</script>
+
+</body>
+</html>

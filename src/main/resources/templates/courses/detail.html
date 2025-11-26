@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Course Details</title>
+
+<style>
+/* SAME CSS FROM list.html — EMBEDDED */
+:root{
+  --bg:#f4f7fb; --card:#fff; --muted:#6b7280; --accent:#0b6fa4; --accent-dark:#085f8a;
+  --border:#e2e8f0; --shadow:rgba(11,111,164,0.08); --radius:10px;
+  --font:"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box;font-family:var(--font);}
+body{margin:0;background:var(--bg);color:#1f2937;}
+.header{background:#fff;padding:14px 24px;border-bottom:1px solid var(--border);box-shadow:0 2px 8px var(--shadow);}
+.container{max-width:900px;margin:32px auto;padding:0 20px;}
+.card{background:#fff;padding:20px;border-radius:var(--radius);border:1px solid var(--border);box-shadow:0 6px 18px var(--shadow);}
+
+.btn{padding:8px 12px;border-radius:6px;text-decoration:none;font-weight:600;}
+.btn-primary{background:var(--accent);color:#fff;}
+.btn-outline{border:1px solid var(--accent);color:var(--accent);}
+</style>
+</head>
+
+<body>
+<header class="header">
+  <div class="container">
+    <a class="brand" th:href="@{/}">Course Portal</a>
+  </div>
+</header>
+
+<div class="container">
+  <div class="card">
+
+    <h1 th:text="${course.title}" style="margin-top:0;"></h1>
+
+    <p><strong>Description:</strong></p>
+    <p th:text="${course.description}"></p>
+
+    <p><strong>Price:</strong> ₹<span th:text="${course.price}"></span></p>
+
+    <br>
+
+    <a th:href="@{/web/enrollments/new(courseId=${course.id})}" class="btn btn-primary">Enroll Now</a>
+    &nbsp;&nbsp;
+    <a th:href="@{/web/courses}" class="btn btn-outline">Back</a>
+
+  </div>
+</div>
+
+</body>
+</html>

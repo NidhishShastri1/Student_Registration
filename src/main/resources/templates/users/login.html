@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>User Login</title>
+
+<style>
+:root{--accent:#0b6fa4;--border:#e5e7eb;}
+body{font-family:"Segoe UI",sans-serif;background:#f5f9fc;margin:0;}
+.card{background:#fff;max-width:600px;margin:40px auto;padding:24px;border-radius:10px;border:1px solid var(--border);}
+label{color:#6b7280;}
+input{width:100%;padding:10px;border-radius:6px;border:1px solid var(--border);margin-top:6px;margin-bottom:16px;}
+.btn{padding:10px 16px;border-radius:6px;font-weight:600;cursor:pointer;}
+.btn-primary{background:var(--accent);color:white;}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <h2>Login</h2>
+
+  <form th:action="@{/web/users/login}" method="post">
+
+    <label>Email</label>
+    <input type="email" name="email" required>
+
+    <label>Password</label>
+    <input type="password" name="password" required>
+
+    <button class="btn btn-primary">Login</button>
+
+  </form>
+
+  <p th:text="${error}" style="color:#dc2626;"></p>
+
+  <a th:href="@{/web/users/register}" style="color:var(--accent);font-weight:600;">Create new account</a>
+
+</div>
+
+</body>
+</html>
